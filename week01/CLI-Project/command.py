@@ -6,7 +6,7 @@ class Command:
 
     def __init__(self): #Command라는 객체를 생성할떄 가지는 속성의 초기값
         self.universe = universe.Universe()
-        self.current_category = "world"
+        self.current_category = "world" #카테고리의 초기값은 world
         self.changing_category = self.universe.data.keys() #유니버스에 있는 데이터를 키로 목표하는 카테고리를 설정 할 수 있도록
         
 
@@ -43,19 +43,41 @@ class Command:
             
         else:
             print("존재하지 않는 카테고리 입니다.")
-        pass
 
+    def clear_info(self):
+        category = self.universe.data[self.current_category] #현재의 카테고리를 참조할 수 있게 만들어주기
+        for key in category["info"]:
+                category["info"][key] = ""
         
-    def init(self):
-        #해당 카테고리 초기화
-        print("초기화 명령어 작동")
-        pass
-    def delete(self):
-        #카테고리의 내용 삭제, 이 내용을 입력하고, 해당 카테고리의 특정 부분을 제거함
-        pass
 
-    def exit(self): #프로그램을 종료하는 명령어
-       exit()
+    def clear_description(self):
+        category = self.universe.data[self.current_category] #현재의 카테고리를 참조할 수 있게 만들어주기
+        category["description"] = ""
+
+
+    def init(self): #카테고리의 내용 삭제, info 와 description 모두 백지로
+        self.clear_info()
+        self.clear_description()
+        print("현재 카테고리가 초기화되었습니다.")
+        
+    def delete(self): #카테고리의 내용 삭제, 이 내용을 입력하고, 해당 카테고리의 특정 부분을 제거함 info/description중 하나를 싹 비우는 것
+        target = input("삭제할 영역을 선택해 주세요 (info/description) : ")
+        
+        if target == "info":
+            print("info 삭제 되었습니다.")
+            self.clear_info()
+        
+        elif target == "description":
+            print("description 삭제 되었습니다.")
+            self.clear_description()
+
+        else:
+            print("잘못된 명령입니다")
+
+    def show(self): #화면 새로고침
+        os.system("clear")
+        workspace.Set_workspace(self.current_category, self.universe.data[self.current_category])
+
 
     def run(self): #워크스페이스가 켜지고, 명령어를 입력받게 하는 상태
         while True:
@@ -70,6 +92,14 @@ class Command:
             elif user_command == "input":
                 self.input()
 
+            elif user_command == "init":
+                self.init()
+
+            elif user_command == "delete":
+                self.delete()
+
+            elif user_command == "show":
+                self.show()
 
             else:
                 print("Wrong Command")
